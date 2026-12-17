@@ -1,168 +1,30 @@
-.App {
-  text-align: center;
-}
-
-body{
-	background: black;
-}
-
-svg{
-	background-color: black;
-	margin-left:auto;
-	margin-right:auto;
-	display:block;
-}
-
-g.ship{
-	stroke: blue;
-	stroke-width: 1;
-}
-
-.unhit {
-	stroke-width: .7;
-}
-
-.hit {
-	stroke-width: 3;
-}
-
-.broken {
-	display: none;
-
-}
-
-g.ring{
-	transition: stroke .8s;
-}
-
-g.ring.small{
-	stroke: yellow;
-}
-
-g.ring.medium{
-	stroke: orange;
-}
-
-g.ring.large{
-	stroke: red;
-}
-
-g.ring.huge{
-	stroke: blue;
-}
-
-.enemy{
-	stroke: yellow;
-	stroke-width: 1px;
-	fill: "none";
-}
-
-.zapper {
-	stroke: yellow;
-	stroke-width: 2px;
-	animation: zapper-shrink .4s linear infinite;
-}
-
-@keyframes zapper-shrink {
-	0% { transform: translateX( 0 )}
-	100% { transform: translateX( 32px )  scale(.20)}
-}
-
-@keyframes explosion-expand-and-shrink {
-	0% { transform: rotate( 2deg ) scale(.02 ) }
-	50% { transform: rotate( 360deg ) scale(1.2 )}
-	99% { transform: rotate( 720deg ) scale(.02 )}
-	100% { transform: rotate( 720deg ) scale(.0002 )}
-}
-
-.explosion{
-	stroke-width: 1px;
-	fill: "none";
-	animation: explosion-expand-and-shrink .4s ease-in-out forwards;
-}
-
-.yellow {
-	stroke: yellow;
-}
-
-.blue {
-	stroke: blue;
-}
-
-
+* { box-sizing: border-box; }
 @font-face {
-	font-family: "VectorBattle";
-	src: local('Vector Battle'), url('./Vectorb.ttf') format('truetype');
+  font-family: 'Vector Battle';
+  src: url('./Vectorb.ttf') format('truetype');
 }
-
-.vector-text{
-	font-family: 'VectorBattle', sans-serif;
-	letter-spacing: 2.5px;
-}
-
-p {
-	margin-bottom: 60px;
-}
-
-div.title{
-	color: blue;
-	line-height: 12px;
-	text-shadow: -.5px -.5px 1px #ffffff, .5px .5px 1px #ff0000, 0 0 5px darkblue;
-	padding: 28px;
-	position:absolute;
-	left: 50%;
-	top: calc(50% - 20px);
-  	-webkit-transform: translate(-50%, -50%);
-  	transform: translate(-50%, -50%);
-	font-size: 28px;
-	cursor: default;
-	-webkit-user-select: none;
-	-moz-user-select: none;
-	-ms-user-select: none;
-	user-select: none;
-	background-color: rgba(0, 0, 0, 0.7);
-}
-
-div.score{
-	letter-spacing: 4.5px;
-	color: blue;
-	line-height: 38px;
-	position:absolute;
-	left: 0%;
-	top: 0%;
-	margin-left: 9px;
-
-	cursor: default;
-	-webkit-user-select: none;
-	-moz-user-select: none;
-	-ms-user-select: none;
-	user-select: none;
-}
-
-div.lives{
-	font-family: 'VectorBattle', sans-serif;
-	color: blue;
-	line-height: 38px;
-	position:absolute;
-	left: 100%;
-	top: 0%;
-	padding-right: 10px;
-  -webkit-transform: translate(-100%, 0);
-  transform: translate(-100%, 0);
-
-	cursor: default;
-	-webkit-user-select: none;
-	-moz-user-select: none;
-	-ms-user-select: none;
-	user-select: none;
-}
-
-.hidden{
-	display:none;
-}
-
-.bullet{
-	stroke: white;
-	stroke-width: 2;
-}
-
+body { margin: 0; background: #000; color: #b6a3ff; font-family: system-ui, sans-serif; }
+.game { width: 100vw; height: 100vh; overflow: hidden; position: relative; }
+svg { width: 100%; height: 100%; display: block; }
+.ring, .ship, .enemy, .bullet, .explosion { fill: none; }
+.ring-0, .enemy, .yellow { stroke: #ffe600; }
+.ring-1 { stroke: #ff9b00; }
+.ring-2 { stroke: #ff3434; }
+.unhit { stroke-width: 1; }
+.hit { stroke-width: 3; }
+.ship, .blue { stroke: #a070ff; }
+.ship, .enemy, .bullet, .explosion { stroke-width: 1.5; }
+.zapper { stroke-width: 2; animation: zapper-shrink 0.4s linear infinite; }
+@keyframes zapper-shrink { from { transform: translateX(0); } to { transform: translateX(32px) scale(0.2); } }
+.bullet { stroke: white; }
+.explosion { animation: burst 0.4s ease-out forwards; transform-box: fill-box; transform-origin: center; }
+@keyframes burst { from { scale: 0.1; } 50% { scale: 1; } to { scale: 0.1; opacity: 0; } }
+.score, .lives { position: absolute; top: 0.5rem; font: 1rem ui-monospace, monospace; color: #c9b9ff; }
+.score { left: 0.75rem; }
+.lives { right: 0.75rem; }
+.vector-text, .overlay { font-family: 'Vector Battle', sans-serif; letter-spacing: 0.08em; }
+.overlay { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; background: rgba(0, 0, 0, 0.88); padding: 1rem; width: min(90%, 32rem); }
+.overlay p { line-height: 1.5; }
+.overlay button { color: #fff; background: #352270; border: 1px solid #c9b9ff; border-radius: 0.25rem; padding: 0.7rem 1.2rem; font: inherit; cursor: pointer; }
+.overlay button:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .explosion, .zapper { animation: none; } }
