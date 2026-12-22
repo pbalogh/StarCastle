@@ -14,6 +14,9 @@ it('shows controls, starts a game, and cleans up its animation frame', () => {
   vi.stubGlobal('cancelAnimationFrame', cancel);
   const { unmount } = render(<App />);
   expect(containerText(screen.getByText('Lives:').parentElement)).toBe('Lives: 3');
+  expect(screen.getByText('Left / right to rotate')).toBeTruthy();
+  expect(screen.getByText('Up to thrust')).toBeTruthy();
+  expect(screen.getByText('Space to fire')).toBeTruthy();
   fireEvent.click(screen.getByRole('button', { name: 'Start game' }));
   expect(screen.queryByRole('button', { name: 'Start game' })).toBeNull();
   fireEvent.keyDown(window, { code: 'Space' });

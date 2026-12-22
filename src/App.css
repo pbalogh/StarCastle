@@ -19,12 +19,13 @@ svg { width: 100%; height: 100%; display: block; }
 .bullet { stroke: white; }
 .explosion { animation: burst 0.4s ease-out forwards; transform-box: fill-box; transform-origin: center; }
 @keyframes burst { from { scale: 0.1; } 50% { scale: 1; } to { scale: 0.1; opacity: 0; } }
-.score, .lives { position: absolute; top: 0.5rem; font: 1rem ui-monospace, monospace; color: #c9b9ff; }
+.score, .lives { position: absolute; top: 0.5rem; font-size: clamp(0.7rem, 3vw, 1rem); color: #c9b9ff; }
 .score { left: 0.75rem; }
 .lives { right: 0.75rem; }
-.vector-text, .overlay { font-family: 'Vector Battle', sans-serif; letter-spacing: 0.08em; }
+.score, .lives, .overlay { font-family: 'Vector Battle', sans-serif; letter-spacing: 0.06em; word-spacing: -0.3em; }
 .overlay { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; background: rgba(0, 0, 0, 0.88); padding: 1rem; width: min(90%, 32rem); }
-.overlay p { line-height: 1.5; }
-.overlay button { color: #fff; background: #352270; border: 1px solid #c9b9ff; border-radius: 0.25rem; padding: 0.7rem 1.2rem; font: inherit; cursor: pointer; }
+.overlay p { line-height: 1.4; margin: 0; }
+.controls { margin-bottom: 1.25rem; }
+.overlay button { color: #fff; background: #352270; border: 1px solid #c9b9ff; border-radius: 0.25rem; padding: 0.7rem 1.2rem; font: inherit; letter-spacing: 0.12em; cursor: pointer; }
 .overlay button:focus-visible { outline: 3px solid white; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .explosion, .zapper { animation: none; } }

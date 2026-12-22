@@ -110,7 +110,11 @@ export default function App() {
       {game.phase !== 'playing' && (
         <div className="overlay">
           {game.phase === 'gameover' && <p>Game over</p>}
-          <p>Left / right to rotate · Up to thrust · Space to fire</p>
+          <div className="controls">
+            <p>Left / right to rotate</p>
+            <p>Up to thrust</p>
+            <p>Space to fire</p>
+          </div>
           <button type="button" onClick={() => setGame(previous => startGame(previous))}>
             {game.phase === 'gameover' ? 'Play again' : 'Start game'}
           </button>
